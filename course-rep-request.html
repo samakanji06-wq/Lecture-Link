@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Course rep request | LectureLink</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="index.html" class="logo"><img src="logoo.png" class="logo-mark" alt="">LectureLink</a>
+        <nav class="roles" aria-label="Switch space">
+            <a href="#">Website</a>
+            <a href="index.html" class="active">Student</a>
+            <a href="lecturer.html">Lecturer &amp; course rep</a>
+            <a href="#">School admin</a>
+            <a href="#">Platform admin</a>
+        </nav>
+        <a href="select-school.html" class="btn btn-outline" id="signin-btn">Sign in</a>
+        <a href="profile.html" class="profile-chip" id="profile-chip" aria-label="My profile" hidden>
+            <span class="avatar" id="chip-initials"></span>
+            <span class="chip-text">
+                <strong id="chip-name"></strong>
+                <span id="chip-status"></span>
+            </span>
+        </a>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="campus"><strong id="school-name"></strong><span id="campus-name"></span></div>
+            <p class="side-label">Student space</p>
+            <nav class="side-nav">
+                <a href="index.html">Overview</a>
+                <a href="halls.html">Find a hall</a>
+                <a href="timetable.html">My timetable</a>
+                <a href="map.html">Campus map</a>
+                <a href="profile.html" class="active">My profile</a>
+            </nav>
+            <div class="side-card">
+                <h4>New around campus?</h4>
+                <p>Explore buildings and get walking directions from the map.</p>
+                <a href="map.html">Open campus map ↗</a>
+            </div>
+            <div class="user">
+                <span class="avatar" id="user-initials"></span>
+                <div><strong id="user-name"></strong><span id="user-level"></span></div>
+            </div>
+        </aside>
+
+        <main class="main">
+
+            <div class="page-head">
+                <div>
+                    <p class="eyebrow">Booking access</p>
+                    <h1>Request course rep access</h1>
+                    <p class="muted">Course reps and assistant course reps can book halls for their department and level
+                        once your school administrator approves their appointment.</p>
+                </div>
+            </div>
+
+            <!-- Your script shows the request status here: pending, approved or declined (remove "hidden" and set the text and class) -->
+            <p class="status status-pending request-status" id="request-status" hidden></p>
+
+            <form class="card booking-form" id="request-form" action="#" method="post" enctype="multipart/form-data">
+
+                <h2 class="form-title">Your role</h2>
+                <div class="choice-row">
+                    <label class="choice"><input type="radio" name="role" value="course_rep" checked> Course
+                        representative</label>
+                    <label class="choice"><input type="radio" name="role" value="asst_course_rep"> Assistant course
+                        representative</label>
+                </div>
+
+                <div class="form-grid">
+                    <div>
+                        <label for="department">Department</label>
+                        <select id="department" name="department" required>
+                            <option value="">Select your department</option>
+                            <!-- Your script adds one option per department -->
+                        </select>
+                    </div>
+                    <div>
+                        <label for="level">Academic level</label>
+                        <select id="level" name="level" required>
+                            <option value="">Select your level</option>
+                        </select>
+                    </div>
+                </div>
+
+                <h2 class="form-title">Proof of appointment</h2>
+                <p class="hint proof-hint">Upload a letter, signed list or other document from your department or
+                    students' union showing you were appointed. Your school administrator will review it before you can
+                    book.</p>
+
+                <label for="proof">Proof of appointment <span class="optional">(PDF, JPG or PNG)</span></label>
+                <input id="proof" name="proof" type="file" accept=".pdf,.jpg,.jpeg,.png" required>
+
+                <label for="note">Note to the administrator <span class="optional">(optional)</span></label>
+                <textarea id="note" name="note" rows="3"
+                    placeholder="Anything that helps them confirm your appointment"></textarea>
+
+                <p class="note">You can't book halls until your appointment is approved. The administrator can remove
+                    this access at any time.</p>
+
+                <div class="actions form-actions">
+                    <button class="btn btn-primary" type="submit">Submit request</button>
+                    <a href="profile.html" class="btn btn-outline">Cancel</a>
+                </div>
+
+                <p class="form-error" id="request-error" hidden></p>
+            </form>
+
+        </main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="halls.html">Halls</a>
+        <a href="timetable.html">Timetable</a>
+        <a href="map.html">Campus map</a>
+        <a href="profile.html" class="active">Profile</a>
+    </nav>
+
+</body>
+
+</html>

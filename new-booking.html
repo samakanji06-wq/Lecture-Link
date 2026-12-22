@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>New booking | LectureLink</title>
+    <meta name="description" content="Reserve a lecture hall for your course.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="index.html" class="logo"><img src="logoo.png" class="logo-mark" alt="">LectureLink</a>
+        <nav class="roles" aria-label="Switch space">
+            <a href="#">Website</a>
+            <a href="index.html">Student</a>
+            <a href="lecturer.html" class="active">Lecturer &amp; course rep</a>
+            <a href="#">School admin</a>
+            <a href="#">Platform admin</a>
+        </nav>
+        <a href="select-school.html" class="btn btn-outline" id="signin-btn">Sign in</a>
+        <a href="profile.html" class="profile-chip" id="profile-chip" aria-label="My profile" hidden>
+            <span class="avatar" id="chip-initials"></span>
+            <span class="chip-text">
+                <strong id="chip-name"></strong>
+                <span id="chip-status"></span>
+            </span>
+        </a>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="campus"><strong id="school-name"></strong><span id="campus-name"></span></div>
+            <p class="side-label" id="space-label">Lecturer space</p>
+            <nav class="side-nav">
+                <a href="lecturer.html">Dashboard</a>
+                <a href="lecturer-halls.html">Find a hall</a>
+                <a href="new-booking.html" class="active">New booking</a>
+                <a href="my-bookings.html">My bookings</a>
+                <a href="profile.html">My profile</a>
+            </nav>
+            <div class="side-card">
+                <h4>Need a hall fast?</h4>
+                <p>Search by date and time to see only halls that are free for your whole period.</p>
+                <a href="lecturer-halls.html">Find a hall ↗</a>
+            </div>
+            <div class="user">
+                <span class="avatar" id="user-initials"></span>
+                <div><strong id="user-name"></strong><span id="user-level"></span></div>
+            </div>
+        </aside>
+
+        <main class="main">
+
+            <div class="page-head">
+                <div>
+                    <p class="eyebrow">Bookings</p>
+                    <h1>New booking</h1>
+                    <p class="muted">Reserve a lecture hall for any length of time. Bookings can't overlap another
+                        booking in the same hall.</p>
+                </div>
+            </div>
+
+            <form class="card booking-form" action="booking-confirmation.html" method="post">
+
+                <label for="hall">Lecture hall</label>
+                <select id="hall" name="hall" required>
+                    <option value="">Select a hall</option>
+                    <!-- Your script adds one option per hall -->
+                </select>
+
+                <div class="form-grid">
+                    <div>
+                        <label for="department">Department</label>
+                        <select id="department" name="department" required>
+                            <option value="">Select a department</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="level">Academic level</label>
+                        <select id="level" name="level" required>
+                            <option value="">Select a level</option>
+                        </select>
+                    </div>
+                </div>
+
+                <h2 class="form-title">Course</h2>
+                <div id="course-list">
+                    <div class="form-grid course-row">
+                        <div>
+                            <label for="course-code">Course code</label>
+                            <input id="course-code" name="course_code[]" type="text" placeholder="e.g. CSC 201"
+                                required>
+                        </div>
+                        <div>
+                            <label for="course-name">Course title</label>
+                            <input id="course-name" name="course_name[]" type="text" placeholder="e.g. Data Structures"
+                                required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Only course representatives see this. Your script removes "hidden" for them and adds another .course-row on click. -->
+                <button class="btn btn-outline add-course" id="add-course" type="button" hidden>+ Add another
+                    course</button>
+
+                <h2 class="form-title">Date and time</h2>
+                <div class="form-grid three">
+                    <div>
+                        <label for="date">Date</label>
+                        <input id="date" name="date" type="date" required>
+                    </div>
+                    <div>
+                        <label for="start">Start time</label>
+                        <input id="start" name="start" type="time" required>
+                    </div>
+                    <div>
+                        <label for="end">End time</label>
+                        <input id="end" name="end" type="time" required>
+                    </div>
+                </div>
+
+                <label for="purpose">Booking purpose <span class="optional">(required for events and
+                        exams)</span></label>
+                <select id="purpose" name="purpose">
+                    <option value="lecture">Regular lecture</option>
+                    <option value="event">Special event</option>
+                    <option value="exam">Examination</option>
+                    <option value="meeting">Departmental meeting</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <label for="notes">Notes <span class="optional">(optional)</span></label>
+                <textarea id="notes" name="notes" rows="3" placeholder="Anything the school should know"></textarea>
+
+                <p class="note" id="approval-note">Regular lectures are confirmed straight away. Events and examinations
+                    wait for your school administrator's approval.</p>
+
+                <div class="actions form-actions">
+                    <button class="btn btn-primary" type="submit">Book hall</button>
+                    <a href="my-bookings.html" class="btn btn-outline">Cancel</a>
+                </div>
+
+                <p class="form-error" id="booking-error" hidden></p>
+            </form>
+
+        </main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Primary">
+        <a href="lecturer.html">Dashboard</a>
+        <a href="lecturer-halls.html">Halls</a>
+        <a href="new-booking.html" class="active">Book</a>
+        <a href="my-bookings.html">Bookings</a>
+        <a href="profile.html">Profile</a>
+    </nav>
+
+</body>
+
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Overview | LectureLink</title>
+    <meta name="description" content="Manage halls, users and bookings for your school.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="index.html" class="logo"><img src="logoo.png" class="logo-mark" alt="">LectureLink</a>
+        <nav class="roles" aria-label="Switch space">
+            <a href="#">Website</a>
+            <a href="index.html">Student</a>
+            <a href="lecturer.html">Lecturer &amp; course rep</a>
+            <a href="admin.html" class="active">School admin</a>
+            <a href="#">Platform admin</a>
+        </nav>
+        <a href="select-school.html" class="btn btn-outline" id="signin-btn">Sign in</a>
+        <a href="profile.html" class="profile-chip" id="profile-chip" aria-label="My profile" hidden>
+            <span class="avatar" id="chip-initials"></span>
+            <span class="chip-text">
+                <strong id="chip-name"></strong>
+                <span id="chip-status"></span>
+            </span>
+        </a>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="campus"><strong id="school-name"></strong><span id="campus-name"></span></div>
+            <p class="side-label">School admin</p>
+            <nav class="side-nav">
+                <a href="admin.html" class="active">Overview</a>
+                <a href="admin-halls.html">Lecture halls</a>
+                <a href="admin-campus.html">Campus &amp; map</a>
+                <a href="admin-academics.html">Departments &amp; levels</a>
+                <a href="admin-users.html">Users &amp; verification</a>
+                <a href="admin-approvals.html">Booking approvals</a>
+                <a href="admin-bookings.html">Booking history</a>
+                <a href="admin-settings.html">Booking policy</a>
+            </nav>
+            <div class="user">
+                <span class="avatar" id="user-initials"></span>
+                <div><strong id="user-name"></strong><span id="user-level"></span></div>
+            </div>
+        </aside>
+
+        <main class="main">
+
+            <section class="hero">
+                <div>
+                    <p class="eyebrow" id="admin-school">School administrator</p>
+                    <h1 id="greeting"></h1>
+                </div>
+                <div class="hero-side">
+                    <p class="date" id="today-date"></p>
+                    <a href="admin-halls.html" class="btn btn-primary">Add a lecture hall</a>
+                </div>
+            </section>
+
+            <section class="stats" aria-label="School summary">
+                <div class="stat"><span class="stat-label">Lecture halls</span><strong id="stat-halls">0</strong></div>
+                <div class="stat"><span class="stat-label">Pending bookings</span><strong
+                        id="stat-pending-bookings">0</strong></div>
+                <div class="stat"><span class="stat-label">To verify</span><strong id="stat-verify">0</strong></div>
+                <div class="stat"><span class="stat-label">Course rep requests</span><strong id="stat-reps">0</strong>
+                </div>
+            </section>
+
+            <div class="two-col">
+                <section class="card" id="pending-preview">
+                    <p class="eyebrow">Needs your approval</p>
+                    <h2>Pending bookings</h2>
+                    <p class="empty">No bookings are waiting for approval.</p>
+                    <a href="admin-approvals.html" class="link">Open booking approvals →</a>
+                </section>
+                <section class="card" id="verification-preview">
+                    <p class="eyebrow">Needs your review</p>
+                    <h2>Verification queue</h2>
+                    <p class="empty">No students, lecturers or course reps are waiting to be verified.</p>
+                    <a href="admin-users.html" class="link">Open users and verification →</a>
+                </section>
+            </div>
+
+            <section class="quick-links" aria-label="Set up your school">
+                <a href="admin-halls.html" class="quick"><strong>Lecture halls</strong><span>Add halls and upload
+                        photographs</span></a>
+                <a href="admin-campus.html" class="quick"><strong>Campus and map</strong><span>Campuses, buildings and
+                        hall markers</span></a>
+                <a href="admin-academics.html" class="quick"><strong>Departments and levels</strong><span>Set up your
+                        academic structure</span></a>
+                <a href="admin-bookings.html" class="quick"><strong>Booking history</strong><span>Reports on every
+                        booking</span></a>
+            </section>
+
+        </main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Primary">
+        <a href="admin.html" class="active">Overview</a>
+        <a href="admin-halls.html">Halls</a>
+        <a href="admin-users.html">Users</a>
+        <a href="admin-approvals.html">Approvals</a>
+        <a href="admin-settings.html">Settings</a>
+    </nav>
+
+</body>
+
+</html>

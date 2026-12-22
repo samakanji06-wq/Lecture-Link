@@ -1784,8 +1784,9 @@ input:disabled {
     outline-offset: 2px;
 }
 
-/* sign out */
-.signout {
+/* sign out and booking access cards */
+.signout,
+.access-card {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1793,7 +1794,8 @@ input:disabled {
     flex-wrap: wrap;
 }
 
-.signout .muted {
+.signout .muted,
+.access-card .muted {
     margin-top: 4px;
 }
 
@@ -2007,4 +2009,461 @@ input:disabled {
     font-size: .85rem;
     color: var(--muted);
     text-align: center;
+}
+
+/* ---------- 21. Lecturer and course rep pages ---------- */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.stat {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+}
+
+.stat-label {
+    display: block;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.stat strong {
+    display: block;
+    margin-top: 6px;
+    font-size: 1.8rem;
+    letter-spacing: -.02em;
+}
+
+/* booking form */
+.booking-form {
+    max-width: 760px;
+}
+
+.booking-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: .82rem;
+    font-weight: 600;
+}
+
+.booking-form select,
+.booking-form textarea,
+.booking-form input[type="date"],
+.booking-form input[type="time"] {
+    width: 100%;
+    font: inherit;
+    font-size: .92rem;
+    color: var(--ink);
+    padding: 11px 14px;
+    margin-bottom: 12px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    transition: .15s;
+}
+
+.booking-form textarea {
+    resize: vertical;
+}
+
+.booking-form select:focus,
+.booking-form textarea:focus,
+.booking-form input:focus {
+    outline: none;
+    background: var(--surface);
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px var(--brand-soft);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+}
+
+.form-grid.three {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.form-title {
+    margin: 12px 0 10px;
+    font-size: 1.05rem;
+}
+
+.add-course {
+    margin-bottom: 8px;
+}
+
+.form-actions {
+    margin-top: 18px;
+}
+
+.form-error {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--busy-soft);
+    color: var(--busy);
+    border-radius: 10px;
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+/* booking tabs (Active / Extension requests / History) */
+.tab-wrap>input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.tabs label {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.tabs label:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+}
+
+#t-active:focus-visible~.tabs label[for="t-active"],
+#t-extend:focus-visible~.tabs label[for="t-extend"],
+#t-history:focus-visible~.tabs label[for="t-history"] {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+}
+
+#t-active:checked~.tabs label[for="t-active"],
+#t-extend:checked~.tabs label[for="t-extend"],
+#t-history:checked~.tabs label[for="t-history"] {
+    background: var(--brand);
+    color: #fff;
+    border-color: var(--brand);
+}
+
+.tab-panel {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#t-active:checked~.panel-active,
+#t-extend:checked~.panel-extend,
+#t-history:checked~.panel-history {
+    display: flex;
+}
+
+/* countdown and confirmation */
+.countdown {
+    font-weight: 800;
+    color: var(--brand);
+    font-variant-numeric: tabular-nums;
+}
+
+.confirmation {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.confirm-photo {
+    min-height: 200px;
+    background: var(--brand-soft);
+    border-radius: 12px;
+    background-size: cover;
+    background-position: center;
+}
+
+.confirm-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.countdown-box strong {
+    display: block;
+    margin-top: 4px;
+    font-size: 1.6rem;
+}
+
+.confirmation:has(#confirm-hall:empty) {
+    display: none;
+}
+
+#confirm-empty {
+    display: none;
+}
+
+.confirmation:has(#confirm-hall:empty)+#confirm-empty {
+    display: block;
+}
+
+@media (max-width: 960px) {
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .confirmation {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .form-grid,
+    .form-grid.three {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* course rep request */
+.choice-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.booking-form label.choice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 10px 16px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: .88rem;
+    cursor: pointer;
+}
+
+.choice:has(input:checked) {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+    color: var(--brand-dark);
+}
+
+.booking-form input[type="file"] {
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 10px;
+    font: inherit;
+    font-size: .88rem;
+    background: var(--bg);
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+}
+
+.proof-hint {
+    margin: 0 0 12px;
+    font-size: .85rem;
+}
+
+.request-status {
+    align-self: flex-start;
+    display: inline-block;
+    margin: 12px 0 0;
+}
+
+
+/* ---------- 22. School admin pages ---------- */
+
+/* tabs that work with any number of tabs (admin pages) */
+.tab-wrap>input:nth-of-type(1):checked~.tabs label:nth-of-type(1),
+.tab-wrap>input:nth-of-type(2):checked~.tabs label:nth-of-type(2),
+.tab-wrap>input:nth-of-type(3):checked~.tabs label:nth-of-type(3),
+.tab-wrap>input:nth-of-type(4):checked~.tabs label:nth-of-type(4) {
+    background: var(--brand);
+    color: #fff;
+    border-color: var(--brand);
+}
+
+.tab-wrap>input:nth-of-type(1):checked~.tab-panel:nth-of-type(1),
+.tab-wrap>input:nth-of-type(2):checked~.tab-panel:nth-of-type(2),
+.tab-wrap>input:nth-of-type(3):checked~.tab-panel:nth-of-type(3),
+.tab-wrap>input:nth-of-type(4):checked~.tab-panel:nth-of-type(4) {
+    display: flex;
+}
+
+/* quick links on the overview */
+.quick-links {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.quick {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 18px 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: .15s;
+}
+
+.quick:hover {
+    border-color: var(--brand);
+}
+
+.quick span {
+    font-size: .82rem;
+    color: var(--muted);
+}
+
+/* approval and verification requests */
+.request {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 16px 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.request-main strong {
+    display: block;
+}
+
+.request-main span {
+    font-size: .85rem;
+    color: var(--muted);
+}
+
+.request-actions {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.decline summary {
+    display: inline-block;
+    align-self: flex-start;
+    list-style: none;
+    cursor: pointer;
+}
+
+.decline summary::-webkit-details-marker {
+    display: none;
+}
+
+.decline[open] {
+    flex-basis: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 260px;
+}
+
+.decline textarea {
+    width: 100%;
+    font: inherit;
+    font-size: .88rem;
+    padding: 10px 12px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+/* number inputs and selects inside admin forms */
+.booking-form input[type="number"] {
+    width: 100%;
+    font: inherit;
+    font-size: .92rem;
+    color: var(--ink);
+    padding: 11px 14px;
+    margin-bottom: 12px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.booking-form .switches {
+    margin-bottom: 18px;
+}
+
+/* booking history table */
+.history-filter select {
+    font: inherit;
+    font-size: .9rem;
+    padding: 9px 12px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .88rem;
+}
+
+th {
+    text-align: left;
+    padding: 10px 12px;
+    font-size: .72rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.table-card .empty {
+    margin-top: 14px;
+}
+
+.table-card tbody:not(:empty)~.empty {
+    display: none;
+}
+
+@media (max-width: 960px) {
+
+    .quick-links {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+
+    .quick-links {
+        grid-template-columns: 1fr;
+    }
 }
