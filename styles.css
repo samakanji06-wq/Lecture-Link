@@ -1,3 +1,30 @@
+/* ==========================================================
+   LectureLink · Main stylesheet (all pages)
+
+   Contents
+   1.  Colours and sizes
+   2.  Reset and base
+   3.  Buttons, badges, cards
+   4.  Top bar
+   5.  Page layout
+   6.  Sidebar and student box
+   7.  Loading placeholders
+   8.  Forms
+   9.  Find a free lecture hall + hall filters
+   10. Hall cards, photos, empty states
+   11. Hall details (overlay)
+   12. Overview page (hero, next lecture, today's classes)
+   13. Timetable page
+   14. Campus map page
+   15. Sign in and create account pages
+   16. Profile page
+   17. Bottom nav (mobile)
+   18. Tablet and mobile
+   19. Small phones
+   ========================================================== */
+
+
+/* ---------- 1. Colours and sizes ---------- */
 :root {
     --bg: #f6f7fb;
     --surface: #ffffff;
@@ -1906,4 +1933,78 @@ input:disabled {
     .auth h1 {
         font-size: 1.5rem;
     }
+}
+
+
+/* ---------- 20. School selection page ---------- */
+.school-page {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 48px 20px 80px;
+}
+
+.school-page h1 {
+    margin: 4px 0 8px;
+    font-size: 2rem;
+    letter-spacing: -.02em;
+}
+
+.school-page .sub {
+    margin: 0 0 24px;
+    color: var(--muted);
+}
+
+.school-search {
+    max-width: none;
+    margin-bottom: 16px;
+}
+
+.school-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.school-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: .15s;
+}
+
+.school-item:hover {
+    border-color: var(--brand);
+}
+
+.school-item strong {
+    display: block;
+}
+
+.school-item span span {
+    font-size: .82rem;
+    color: var(--muted);
+}
+
+.school-logo {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    background: var(--brand-soft);
+    color: var(--brand);
+    border-radius: 12px;
+    font-weight: 800;
+}
+
+.school-page .note {
+    margin-top: 24px;
+    font-size: .85rem;
+    color: var(--muted);
+    text-align: center;
 }
