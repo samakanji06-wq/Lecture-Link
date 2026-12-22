@@ -1,4 +1,3 @@
-
 :root {
     --bg: #f6f7fb;
     --surface: #ffffff;
@@ -178,11 +177,8 @@ h3 {
     width: 32px;
     height: 32px;
     border-radius: 9px;
-    background: var(--brand);
-    color: #fff;
-    display: grid;
-    place-items: center;
-    font-weight: 800;
+    display: block;
+    object-fit: contain;
 }
 
 .roles {
@@ -210,6 +206,11 @@ h3 {
     color: var(--brand);
     font-weight: 600;
     box-shadow: var(--shadow);
+}
+
+/* make the hidden attribute always win */
+[hidden] {
+    display: none !important;
 }
 
 /* the student's profile chip (top right) */

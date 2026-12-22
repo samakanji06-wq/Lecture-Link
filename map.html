@@ -5,13 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Campus Map | LectureLink</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
 </head>
 
 <body>
 
     <header class="topbar">
-        <a href="index.html" class="logo"><img src="logoo.png" class="logo-mark">LectureLink</a>
+        <a href="index.html" class="logo"><img src="logoo.png" class="logo-mark" alt="">LectureLink</a>
         <nav class="roles" aria-label="Switch space">
             <a href="#">Website</a>
             <a href="index.html" class="active">Student</a>
@@ -19,7 +20,8 @@
             <a href="#">School admin</a>
             <a href="#">Platform admin</a>
         </nav>
-        <a href="profile.html" class="profile-chip" aria-label="My profile">
+        <a href="signin.html" class="btn btn-outline" id="signin-btn">Sign in</a>
+        <a href="profile.html" class="profile-chip" id="profile-chip" aria-label="My profile" hidden>
             <span class="avatar" id="chip-initials"></span>
             <span class="chip-text">
                 <strong id="chip-name"></strong>
