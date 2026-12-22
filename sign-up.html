@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create account | LectureLink</title>
+    <meta name="description" content="Create your LectureLink account and begin school verification.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="index.html" class="logo"><span class="logo-mark">L</span>LectureLink</a>
+        <nav class="roles" aria-label="Switch space">
+            <a href="#">Website</a>
+            <a href="index.html">Student</a>
+            <a href="#">Lecturer &amp; course rep</a>
+            <a href="#">School admin</a>
+            <a href="#">Platform admin</a>
+        </nav>
+        <a href="signin.html" class="btn btn-outline">Sign in</a>
+    </header>
+
+    <div class="auth-page">
+
+        <aside class="auth-side">
+            <p class="tagline">Your campus, your classes, your account.</p>
+            <p class="lead">Create an account, then verify with your school to see your own timetable.</p>
+            <ul class="points">
+                <li>Your department and level come from school records</li>
+                <li>See only the lectures that are meant for you</li>
+                <li>Find any hall on the campus map</li>
+            </ul>
+        </aside>
+
+        <main class="auth">
+            <div class="card">
+
+                <div class="brand">
+                    <img src="logo-mark.svg" alt="" class="logo-mark">
+                    <span>LectureLink</span>
+                </div>
+
+                <h1>Create your account.</h1>
+                <p class="sub">Join your campus to book lecture halls and plan your study time.</p>
+
+                <button class="provider-btn" type="button">
+                    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#4285F4"
+                            d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.5h5.9a5.1 5.1 0 0 1-2.2 3.4v2.8h3.6c2.1-2 3.3-4.9 3.3-8.4z" />
+                        <path fill="#34A853"
+                            d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.8c-1 .7-2.3 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.6H2.1v2.9A11 11 0 0 0 12 23z" />
+                        <path fill="#FBBC05" d="M5.8 14a6.6 6.6 0 0 1 0-4.2V6.9H2.1a11 11 0 0 0 0 10z" />
+                        <path fill="#EA4335"
+                            d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 6.9L5.8 9.8c.9-2.7 3.3-4.4 6.2-4.4z" />
+                    </svg>
+                    Continue with Google
+                </button>
+
+                <div class="divider">or use your email</div>
+
+                <form action="#" method="post">
+                    <label for="name">Full name</label>
+                    <input id="name" name="name" type="text" placeholder="Your full name" required>
+
+                    <label for="matric">Matriculation number</label>
+                    <input id="matric" name="matric" type="text" placeholder="Your matric number" autocomplete="off"
+                        required>
+                    <p class="hint">Your school uses this to verify you and set your department and level.</p>
+
+                    <label for="email">School email</label>
+                    <input id="email" name="email" type="email" placeholder="you@school.edu" required>
+
+                    <label for="password">Password</label>
+                    <div class="password-field">
+                        <input id="password" name="password" type="password" placeholder="At least 8 characters"
+                            minlength="8" required>
+                        <button class="toggle-pass" type="button" aria-label="Show password" aria-pressed="false">
+                            <svg class="eye" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                                <circle cx="12" cy="12" r="3" />
+                            </svg>
+                            <svg class="eye-off" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <path
+                                    d="M17.94 17.94A10.5 10.5 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 4.06-5.06" />
+                                <path d="M9.9 4.24A9.8 9.8 0 0 1 12 4c6.5 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19" />
+                                <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+                                <line x1="2" y1="2" x2="22" y2="22" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <button class="submit" type="submit">Create account</button>
+                </form>
+
+                <p class="note">School verification is required for institutional access.</p>
+
+                <div class="switch">
+                    Already have an account? <a href="signin.html">Sign in</a>
+                </div>
+
+            </div>
+        </main>
+
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+
+</html>

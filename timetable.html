@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Timetable | LectureLink</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="index.html" class="logo"><span class="logo-mark">L</span>LectureLink</a>
+        <nav class="roles" aria-label="Switch space">
+            <a href="#">Website</a>
+            <a href="index.html" class="active">Student</a>
+            <a href="#">Lecturer &amp; course rep</a>
+            <a href="#">School admin</a>
+            <a href="#">Platform admin</a>
+        </nav>
+        <a href="profile.html" class="profile-chip" aria-label="My profile">
+            <span class="avatar" id="chip-initials"></span>
+            <span class="chip-text">
+                <strong id="chip-name"></strong>
+                <span id="chip-status"></span>
+            </span>
+        </a>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="campus"><strong id="school-name"></strong><span id="campus-name"></span></div>
+            <p class="side-label">Student space</p>
+            <nav class="side-nav">
+                <a href="index.html">Overview</a>
+                <a href="halls.html">Find a hall</a>
+                <a href="timetable.html" class="active">My timetable</a>
+                <a href="map.html">Campus map</a>
+                <a href="profile.html">My profile</a>
+            </nav>
+            <div class="side-card">
+                <h4>New around campus?</h4>
+                <p>Explore buildings and get walking directions from the map.</p>
+                <a href="map.html">Open campus map ↗</a>
+            </div>
+            <div class="user">
+                <span class="avatar" id="user-initials"></span>
+                <div><strong id="user-name"></strong><span id="user-level"></span></div>
+            </div>
+        </aside>
+
+        <main class="main">
+
+            <div class="page-head">
+                <div>
+                    <p class="eyebrow" id="user-course"></p>
+                    <h1>My timetable</h1>
+                    <p class="muted">Lectures for your verified department and level, with the hall photo so you know
+                        what to look for.</p>
+                </div>
+                <span class="badge badge-verified" id="user-badge" hidden></span>
+            </div>
+
+            <!-- Your script adds one <section class="day"> per day, each with <article class="entry"> items
+           (hall thumbnail, time, course code and name, hall, status, links to hall details, map and directions). -->
+            <section class="day" id="timetable">
+                <p class="empty">Your timetable is empty. Lectures will appear here once they are booked for your
+                    department and level.</p>
+            </section>
+
+        </main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="halls.html">Halls</a>
+        <a href="timetable.html" class="active">Timetable</a>
+        <a href="map.html">Campus map</a>
+        <a href="profile.html">Profile</a>
+    </nav>
+
+</body>
+
+</html>
