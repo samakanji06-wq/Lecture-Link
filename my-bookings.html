@@ -13,7 +13,9 @@
 
     <header class="topbar">
         <a href="index.html" class="logo"><img src="logoo.png" class="logo-mark" alt="">LectureLink</a>
-        <nav class="roles" aria-label="Switch space">
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu">
+        <label for="nav-toggle" class="hamburger" aria-label="Open menu"><span></span><span></span><span></span></label>
+        <nav class="roles" aria-label="Switch space" hidden>
             <a href="#">Website</a>
             <a href="index.html">Student</a>
             <a href="lecturer.html" class="active">Lecturer &amp; course rep</a>
@@ -99,7 +101,7 @@
         <a href="my-bookings.html" class="active">Bookings</a>
         <a href="profile.html">Profile</a>
     </nav>
-
+    <script src="app.js"></script>
 </body>
 
 </html>
