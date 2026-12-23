@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lecturer application | LectureLink</title>
+    <meta name="description" content="Create your LectureLink account and begin school verification.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="index.html" class="logo"><img src="logoo.png" class="logo-mark" alt="">LectureLink</a>
+        <nav class="roles" aria-label="Switch space">
+            <a href="#">Website</a>
+            <a href="index.html">Student</a>
+            <a href="lecturer.html">Lecturer &amp; course rep</a>
+            <a href="admin.html">School admin</a>
+            <a href="#">Platform admin</a>
+        </nav>
+        <a href="signin.html" class="btn btn-outline">Sign in</a>
+    </header>
+
+    <div class="auth-page">
+
+        <aside class="auth-side">
+            <p class="tagline">Your campus, your classes, your account.</p>
+            <p class="lead">Apply with your staff details. Once your school verifies you, you can book halls for your
+                lectures.</p>
+            <ul class="points">
+                <li>Verified by your school administrator</li>
+                <li>Book any free hall for your lectures</li>
+                <li>See countdowns and request extra time</li>
+            </ul>
+        </aside>
+
+        <main class="auth">
+            <div class="card">
+
+                <div class="brand">
+                    <img src="logo-mark.svg" alt="" class="logo-mark">
+                    <span>LectureLink</span>
+                </div>
+
+                <h1>Apply as a lecturer.</h1>
+                <p class="sub">Create your lecturer account. Your school administrator verifies you before you can book
+                    halls.</p>
+
+                <form action="#" method="post" enctype="multipart/form-data">
+                    <label for="name">Full name</label>
+                    <input id="name" name="name" type="text" placeholder="Your full name" required>
+
+                    <label for="staff-id">Staff ID</label>
+                    <input id="staff-id" name="staff-id" type="text" placeholder="Your staff ID" autocomplete="off"
+                        required>
+                    <p class="hint">Your school uses this to verify you. You will also use it to sign in.</p>
+
+                    <label for="department">Department</label>
+                    <select id="department" name="department" required>
+                        <option value="">Select your department</option>
+                        <!-- Your script adds one option per department -->
+                    </select>
+
+                    <label for="email">School email</label>
+                    <input id="email" name="email" type="email" placeholder="you@school.edu" required>
+
+                    <label for="proof">Proof of employment <span class="optional">(optional, PDF, JPG or
+                            PNG)</span></label>
+                    <input id="proof" name="proof" type="file" accept=".pdf,.jpg,.jpeg,.png">
+                    <p class="hint">A staff ID card or appointment letter helps your administrator verify you faster.
+                    </p>
+
+                    <label for="password">Password</label>
+                    <div class="password-field">
+                        <input id="password" name="password" type="password" placeholder="At least 8 characters"
+                            minlength="8" required>
+                        <button class="toggle-pass" type="button" aria-label="Show password" aria-pressed="false">
+                            <svg class="eye" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                                <circle cx="12" cy="12" r="3" />
+                            </svg>
+                            <svg class="eye-off" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <path
+                                    d="M17.94 17.94A10.5 10.5 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 4.06-5.06" />
+                                <path d="M9.9 4.24A9.8 9.8 0 0 1 12 4c6.5 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19" />
+                                <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+                                <line x1="2" y1="2" x2="22" y2="22" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <button class="submit" type="submit">Submit application</button>
+                </form>
+
+                <p class="note">You can't book halls until your school administrator verifies your account.</p>
+
+                <div class="switch">
+                    Already verified? <a href="signin.html">Sign in</a>
+                </div>
+
+            </div>
+        </main>
+
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+
+</html>
