@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Register your school | LectureLink</title>
+    <meta name="description" content="Create your LectureLink account and begin school verification.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="index.html" class="logo"><img src="logoo.png" class="logo-mark" alt="">LectureLink</a>
+        <nav class="roles" aria-label="Switch space">
+            <a href="#">Website</a>
+            <a href="index.html">Student</a>
+            <a href="lecturer.html">Lecturer &amp; course rep</a>
+            <a href="admin.html">School admin</a>
+            <a href="platform.html">Platform admin</a>
+        </nav>
+        <a href="signin.html" class="btn btn-outline">Sign in</a>
+    </header>
+
+    <div class="auth-page">
+
+        <aside class="auth-side">
+            <p class="tagline">Bring your campus onto LectureLink.</p>
+            <p class="lead">Apply to register your institution. Once approved, you get your own separate school
+                environment.</p>
+            <ul class="points">
+                <li>Your own separate school environment</li>
+                <li>Add halls, photos and your campus map</li>
+                <li>Verify students and lecturers yourself</li>
+            </ul>
+        </aside>
+
+        <main class="auth">
+            <div class="card">
+
+                <div class="brand">
+                    <img src="logo-mark.svg" alt="" class="logo-mark">
+                    <span>LectureLink</span>
+                </div>
+
+                <h1>Register your school.</h1>
+                <p class="sub">Apply to bring your institution onto LectureLink. We verify every school before creating
+                    its environment.</p>
+
+                <form action="#" method="post" enctype="multipart/form-data">
+                    <label for="school-name">Institution name</label>
+                    <input id="school-name" name="school-name" type="text" placeholder="Full official name" required>
+
+                    <label for="school-type">Institution type</label>
+                    <select id="school-type" name="school-type" required>
+                        <option value="">Select a type</option>
+                        <option value="university">University</option>
+                        <option value="polytechnic">Polytechnic</option>
+                        <option value="college">College</option>
+                        <option value="other">Other</option>
+                    </select>
+
+                    <label for="school-city">City and state</label>
+                    <input id="school-city" name="school-city" type="text" placeholder="e.g. Ibadan, Oyo" required>
+
+                    <label for="school-site">Official website <span class="optional">(optional)</span></label>
+                    <input id="school-site" name="school-site" type="url" placeholder="https://">
+
+                    <label for="contact-name">Contact person</label>
+                    <input id="contact-name" name="contact-name" type="text" placeholder="Your full name and role"
+                        required>
+
+                    <label for="contact-email">Official email</label>
+                    <input id="contact-email" name="contact-email" type="email" placeholder="you@school.edu" required>
+
+                    <label for="proof">Proof of accreditation <span class="optional">(PDF, JPG or PNG)</span></label>
+                    <input id="proof" name="proof" type="file" accept=".pdf,.jpg,.jpeg,.png" required>
+                    <p class="hint">An accreditation letter or other official document showing your institution is
+                        recognised.</p>
+
+                    <button class="submit" type="submit">Submit application</button>
+                </form>
+
+                <p class="note">We review every application. You will get an email once your school is approved.</p>
+
+                <div class="switch">
+                    Already approved? <a href="signin.html">Sign in</a>
+                </div>
+
+            </div>
+        </main>
+
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+
+</html>

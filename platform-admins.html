@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>School administrators | LectureLink</title>
+    <meta name="description" content="Manage school administrator access.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="index.html" class="logo"><img src="logoo.png" class="logo-mark" alt="">LectureLink</a>
+        <nav class="roles" aria-label="Switch space">
+            <a href="#">Website</a>
+            <a href="index.html">Student</a>
+            <a href="lecturer.html">Lecturer &amp; course rep</a>
+            <a href="admin.html">School admin</a>
+            <a href="platform.html" class="active">Platform admin</a>
+        </nav>
+        <a href="select-school.html" class="btn btn-outline" id="signin-btn">Sign in</a>
+        <a href="profile.html" class="profile-chip" id="profile-chip" aria-label="My profile" hidden>
+            <span class="avatar" id="chip-initials"></span>
+            <span class="chip-text">
+                <strong id="chip-name"></strong>
+                <span id="chip-status"></span>
+            </span>
+        </a>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="campus"><strong>LectureLink</strong><span>Central administration</span></div>
+            <p class="side-label">Platform admin</p>
+            <nav class="side-nav">
+                <a href="platform.html">Overview</a>
+                <a href="platform-applications.html">School applications</a>
+                <a href="platform-schools.html">Schools</a>
+                <a href="platform-admins.html" class="active">School administrators</a>
+            </nav>
+            <div class="user">
+                <span class="avatar" id="user-initials"></span>
+                <div><strong id="user-name"></strong><span id="user-level"></span></div>
+            </div>
+        </aside>
+
+        <main class="main">
+
+            <div class="page-head">
+                <div>
+                    <p class="eyebrow">Access</p>
+                    <h1>School administrators</h1>
+                    <p class="muted">Manage who administers each school.</p>
+                </div>
+            </div>
+
+            <!-- Your script adds one <article class="request"> per administrator (name, email, school) with Remove access -->
+            <section class="tab-panel" id="admin-list" style="display:flex">
+                <p class="empty">No school administrators yet. Invite one below once a school is approved.</p>
+            </section>
+
+            <form class="card booking-form" action="#" method="post">
+                <h2 class="form-title">Invite a school administrator</h2>
+                <label for="invite-school">School</label>
+                <select id="invite-school" name="invite-school" required>
+                    <option value="">Select a school</option>
+                    <!-- Your script adds the options -->
+                </select>
+                <div class="form-grid">
+                    <div>
+                        <label for="invite-name">Full name</label>
+                        <input id="invite-name" name="invite-name" type="text" placeholder="Administrator name"
+                            required>
+                    </div>
+                    <div>
+                        <label for="invite-email">Email</label>
+                        <input id="invite-email" name="invite-email" type="email" placeholder="admin@school.edu"
+                            required>
+                    </div>
+                </div>
+
+                <div class="actions form-actions">
+                    <button class="btn btn-primary" type="submit">Send invitation</button>
+                </div>
+            </form>
+
+        </main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Primary">
+        <a href="platform.html">Overview</a>
+        <a href="platform-applications.html">Applications</a>
+        <a href="platform-schools.html">Schools</a>
+        <a href="platform-admins.html" class="active">Admins</a>
+    </nav>
+
+</body>
+
+</html>
