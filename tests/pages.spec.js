@@ -53,7 +53,7 @@ test.describe('HTML pages and shared assets', () => {
       await expect(page).toHaveTitle(/\S/);
       await expect(page.locator('body')).toBeVisible();
       await expect(page.locator('link[rel="stylesheet"][href="styles.css"]')).toHaveCount(1);
-      await expect(page.locator('script[src="app.js"]')).toHaveCount(1);
+      await expect(page.locator('script[src^="app.js"]')).toHaveCount(1);
       await expect(page.locator('img[src="logoo.png"]').first()).toBeVisible();
 
       const logoLoaded = await page.locator('img[src="logoo.png"]').first()
