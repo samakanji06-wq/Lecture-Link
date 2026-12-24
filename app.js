@@ -61,9 +61,6 @@
     function param(name) { return new URLSearchParams(location.search).get(name); }
 
     function api(path, options) {
-        if (window.LectureLinkDemo) {
-            return window.LectureLinkDemo.request(path, options || {});
-        }
         options = options || {};
         var headers = {};
         var body = options.body;
@@ -171,7 +168,6 @@
     }
 
     function guard(user) {
-        if (window.LectureLinkDemo) return true;
         var allowed = ACCESS[page()];
         if (allowed && allowed.indexOf(user.role) === -1) {
             location.replace(HOME[user.role] || 'index.html');
@@ -423,7 +419,7 @@
             applyUser(user);
             loadHalls();
             loadTimetable();
-            if (!window.LectureLinkDemo) loadBookings();
+            loadBookings();
         }).catch(function (err) {
             if (err.status === 401 && ACCESS[p]) {
                 /* signed out on a page that needs an account */

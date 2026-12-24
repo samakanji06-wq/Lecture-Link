@@ -150,10 +150,6 @@ A dedicated, interactive Campus Map page inside the platform (not just an extern
 
 **Mapping options**: Google Maps Platform, OpenStreetMap with a suitable library, or another provider. Choice should weigh cost, coverage, licensing, and integration effort.
 
-### Browser-only demo
-
-The static frontend includes a local demo mode for trying the main screens without a backend. Campus, building, hall, booking, and demo profile data are kept in this browser's `localStorage`; they are not sent to a server and do not sync across devices. The yellow demo bar lets you preview different roles and reset the demo. Do not enter real personal information. The map uses Leaflet and OpenStreetMap tiles, so map tiles require an internet connection. This demo is not production authentication or secure data storage.
-
 ## Application Pages
 
 | Area | Pages |

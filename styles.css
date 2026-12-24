@@ -1533,47 +1533,6 @@ input:disabled {
     color: var(--brand);
 }
 
-.demo-toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 14px;
-    padding: 8px 28px;
-    background: #fff8df;
-    border-bottom: 1px solid #f1dfaa;
-    color: #654d13;
-    font-size: .8rem;
-}
-
-.demo-toolbar label {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-weight: 600;
-}
-
-.demo-toolbar select,
-.demo-reset {
-    border: 1px solid #e1cc8b;
-    border-radius: 7px;
-    background: #fff;
-    color: inherit;
-    padding: 5px 8px;
-    font: inherit;
-}
-
-.demo-reset {
-    cursor: pointer;
-}
-
-.demo-remove {
-    align-self: center;
-}
-
-.demo-message {
-    margin-top: 12px;
-}
-
 
 /* ---------- 15. Sign in and create account pages ---------- */
 .auth-page {

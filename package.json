@@ -21,8 +21,5 @@
   "devDependencies": {
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12"
-  },
-  "dependencies": {
-    "leaflet": "^1.9.4"
   }
 }
