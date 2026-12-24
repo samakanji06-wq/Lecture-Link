@@ -61,6 +61,9 @@
     function param(name) { return new URLSearchParams(location.search).get(name); }
 
     function api(path, options) {
+        if (window.LectureLinkDemo) {
+            return window.LectureLinkDemo.request(path, options || {});
+        }
         options = options || {};
         var headers = {};
         var body = options.body;
@@ -149,6 +152,8 @@
         text('rec-level', user.level);
         text('rec-matric', user.matric || user.staffId);
         text('rec-status', user.verified ? 'Verified' : 'Waiting for verification');
+        var roleLabel = document.querySelector('.identity .role-tag');
+        if (roleLabel) roleLabel.textContent = (user.role || 'student').replace(/_/g, ' ');
         if ($('full-name')) $('full-name').value = name;
         if ($('profile-email-field')) $('profile-email-field').value = user.email || '';
         if ($('phone')) $('phone').value = user.phone || '';
@@ -166,6 +171,7 @@
     }
 
     function guard(user) {
+        if (window.LectureLinkDemo) return true;
         var allowed = ACCESS[page()];
         if (allowed && allowed.indexOf(user.role) === -1) {
             location.replace(HOME[user.role] || 'index.html');
@@ -189,6 +195,9 @@
         body.appendChild(el('h3', null, h.name));
         body.appendChild(el('p', 'muted', [h.building, h.capacity ? h.capacity + ' seats' : ''].filter(Boolean).join(' · ')));
         body.appendChild(el('span', 'status status-' + (h.status || 'confirmed'), h.status || 'Available'));
+        var mapLink = el('a', 'link', 'View on campus map →');
+        mapLink.href = 'map.html?hall=' + encodeURIComponent(h.id);
+        body.appendChild(mapLink);
         card.appendChild(img);
         card.appendChild(body);
         return card;
@@ -206,6 +215,11 @@
         row.appendChild(info);
         var actions = el('div', 'entry-actions');
         actions.appendChild(el('span', 'status status-' + (l.status || 'confirmed'), l.status || 'Confirmed'));
+        if (l.hallId) {
+            var mapLink = el('a', 'link', 'View on map');
+            mapLink.href = 'map.html?hall=' + encodeURIComponent(l.hallId);
+            actions.appendChild(mapLink);
+        }
         row.appendChild(actions);
         return row;
     }
@@ -409,7 +423,7 @@
             applyUser(user);
             loadHalls();
             loadTimetable();
-            loadBookings();
+            if (!window.LectureLinkDemo) loadBookings();
         }).catch(function (err) {
             if (err.status === 401 && ACCESS[p]) {
                 /* signed out on a page that needs an account */

@@ -1,0 +1,28 @@
+{
+  "name": "lecture-link",
+  "version": "1.0.0",
+  "description": "> **Find a hall. Book a time. Get to class.**",
+  "main": "app.js",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samakanji06-wq/Lecture-Link.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/samakanji06-wq/Lecture-Link/issues"
+  },
+  "homepage": "https://github.com/samakanji06-wq/Lecture-Link#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4"
+  }
+}
